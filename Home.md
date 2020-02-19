@@ -3,7 +3,7 @@
 
 
 # Learning
-- Intro
+- [Intro](https://github.com/n0n4/RelaScript/wiki/Intro)
 
 
 
