@@ -1,3 +1,5 @@
+# Expressions
+
 The last expression of any block is returned:
 ```
 1
@@ -28,6 +30,8 @@ Numbers are treated as doubles by default:
 // returns 4.5
 ```
 
+# Variables
+
 Variables are prefixed with `v:`, defined with `:=`, and re-assigned with `=`:
 ```
 v:treats := 1
@@ -56,6 +60,8 @@ v:apples := 10
 v:oranges := v:apples += 5
 // returns 15 (note v:apples is 15 as well now!)
 ```
+
+# Functions
 
 Functions are prefixed with `f:`, defined with `:=`, and re-assigned with `=`.
 Function arguments are prefixed with `a:`, and followed by a number which indicates their order.
@@ -121,4 +127,121 @@ f:three(2) // 6
 f:three = { a:0 + 3 }
 f:three(2) // 5
 // returns 5
+```
+
+# Conditionals, Ifs, and Whiles
+
+Expressions with the `==`, `!=`, `>`, `>=`, `<`, `<=`, `&&, and `||` operators are conditional expressions. A conditional expression returns true or false:
+```
+1 == 2
+// returns false
+```
+
+An if statement performs a block only if it's condition is true: 
+```
+v:cakes := 5
+if (v:cakes > 10) { v:cakes -= 1 }
+if (v:cakes < 10) { v:cakes += 1 }
+v:cakes
+// returns 6
+```
+
+An if statement returns the value of it's block if it is executed, and 0 if not:
+```
+v:pears := 3
+v:tarts := if (v:pears > 1) { 10 }
+v:tarts += if (v:pears > 100) { 30 }
+// returns 10
+```
+
+An else block is performed only if the if condition is false. An if else returns the result of whichever branch executes:
+```
+if (1 == 2) { 10 } else { 300 }
+// returns 300
+```
+
+An else can have its own condition:
+```
+if (1 == 2) { 10 } else if (2 == 3) { 20 } else { 30 }
+// returns 30
+```
+
+A while expression repeats its block until its condition is no longer true. It returns the last value of its block:
+```
+v:plums := 5
+v:guilt := 0
+while (v:plums > 0) {
+    v:plums -= 1
+    v:guilt += 2
+}
+// returns 10
+```
+
+The conditions used in if and while expressions can be replaced with blocks:
+```
+if { 
+    v:apples := 5
+    f:eat := {
+        v:apples -= if (v:apples > 2) { 2 } else { 1 }
+    }
+    f:eat() > 2
+} { 100 }
+// returns 100
+```
+
+# Arrays
+
+Any expression separated by commas becomes an array. [] can be used to access a value in an array:
+```
+v:arr := (10, 20, 30)
+v:arr[1]
+// returns 20
+```
+
+Arrays can also be made by using f:array(count, default):
+```
+v:arr := f:array(3, 9)
+// returns (9, 9, 9)
+```
+
+Arrays may be changed by using [] in conjunction with an assignment operator:
+```
+v:color := f:array(3, 0)
+v:color[2] = 255
+v:color
+// returns (0, 0, 255)
+```
+
+A function may return an array:
+```
+f:doubleandsquare := { a:0 * 2 , a:0 ^ 2 }
+f:doubleandsquare(3)
+// returns (6, 9)
+```
+
+Or:
+```
+f:das := {
+    v:result := f:array(2, 0)
+    v:result[0] = a:0 * 2
+    v:result[1] = a:0 ^ 2
+    v:result
+}
+f:das(3)
+// returns (6, 9)
+```
+
+Arrays can contain other arrays:
+```
+v:grid := ((0, 0, 1), (0, 0, 0), (0, 0, 0))
+v:grid[0][2] 
+// returns 1
+```
+
+Define a multidimensional array with f:array((x,y,z,...)) or f:array((x,y,z,...), default):
+```
+v:grid := f:array((3,3), 0)
+v:grid[2][1] = 1
+v:grid
+// returns ((0,0,0), (0,0,0), (0,1,0))
 ```
