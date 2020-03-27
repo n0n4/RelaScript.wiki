@@ -71,7 +71,7 @@ f:half(10)
 // returns 5
 ```
 
-In the first line of a function, you may rename the args by listing new names for them:
+In the first line of a function, you may rename the args by listing new names for them. This is a special line which is optional. Even if you rename args, you may still refer to them as `a:0`, `a:1`, etc. If you rename args, you do not need to rename all of them.
 ```
 f:value := {
     a:quarters a:dimes
