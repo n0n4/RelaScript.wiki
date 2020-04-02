@@ -282,3 +282,108 @@ v:grid[2][1] = 1
 v:grid
 // returns ((0,0,0), (0,0,0), (0,1,0))
 ```
+
+# Strings
+
+Strings may be written with single or double quotes:
+```
+v:special := "lobster ravioli"
+v:dessert := 'burnt sage ice cream'
+// returns burnt sage ice cream
+```
+
+Strings may be combined with the + operator:
+```
+v:groceries := 'cherries' + ' nectarines'
+v:groceries += ' grapes'
+v:errand := 'go get ' + v:groceries
+// returns go get cherries nectarines grapes
+```
+
+You can combine non-strings with strings:
+```
+v:pies := "we have " + 3
+// returns we have 3
+```
+
+Strings can be cast to numerical values with `c:d` and `c:i`:
+```
+c:d("13.5") + 5
+// returns 18.5
+```
+
+# Libraries
+
+Libraries provide additional functions. The string library, basic:string, provides many methods for manipulating strings. Import a library with `import [libname] [local name]`:
+```
+import basic:string l:str
+l:str.f:length("boathouse")
+// returns 9
+```
+
+Arrays may also contain strings:
+```
+import basic:string l:str
+v:groceries := ('cherries', 'nectarines', 'grapes')
+l:str.f:commaand(v:groceries)
+// returns cherries, nectarines, and grapes
+```
+
+The `basic:math` library provides many useful numerical methods:
+```
+import basic:math l:math
+l:math.f:max(100,30,0)
+// returns 100
+```
+
+Importing a library as `anon` makes all of its methods available locally:
+```
+import basic:math anon
+f:sqrt(9)
+// returns 3
+```
+
+Library documentation ([link](https://github.com/n0n4/RelaScript/wiki/Libraries/)) provides a full list of basic libraries and their methods. You can define new libraries in c# or in relascript itself ([link](https://github.com/n0n4/RelaScript/wiki/CustomLibraries/)).
+
+# Defns and Objects
+
+An object is a scope that can be stored in a variable. A defn is a blueprint for an object: each object created from the same defn has the same functions and variables. When an object is created, it's `f:init` function is called automatically:
+```
+defn d:point {
+    v:x := 0
+    v:y := 0
+    f:init := {
+        a:x a:y
+        v:x = a:x
+        v:y = a:y
+    }
+    f:array := { v:x, v:y }
+}
+
+v:point1 := object anon d:point (5, 10)
+v:point1.f:array()
+// returns (5, 10)
+```
+
+If an object is anon, it has no object name. An object with a name has a special variable reserved for it:
+```
+object o:point1 d:point (7, 12)
+o:point1.v:y
+// returns 12
+```
+
+Objects can use functions and variables from higher scopes:
+```
+v:energy := 0
+f:waste := { v:energy -= 2 }
+defn d:turbine {
+    f:spin := { 
+        v:energy += 5 
+        f:waste()
+    }
+}
+v:t1 := object anon d:turbine ()
+v:t1.f:spin()
+v:t1.f:spin()
+// returns 6
+```
