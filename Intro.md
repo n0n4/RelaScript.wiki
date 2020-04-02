@@ -250,7 +250,7 @@ v:arr := (1,2)
 f:addandmult(v:arr, 10)
 ```
 
-To treat all of the arguments in a function as an array, use `a:all`:
+To treat all of the arguments in a function as an array, use `a:all` (see Libraries section below for info on `import`):
 ```
 import basic:array l:array
 f:addarray := {
