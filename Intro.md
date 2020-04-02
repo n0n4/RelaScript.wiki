@@ -231,6 +231,43 @@ f:das(3)
 // returns (6, 9)
 ```
 
+If an array is passed into a function, and nothing else, each element of the array is treated as an argument:
+```
+f:add := { a:0 + a:1 }
+// all of these return 3:
+f:add(1, 2) 
+f:add((1, 2)) 
+v:arr := (1, 2)
+f:add(v:arr) 
+```
+
+If an array is passed into a function with other arguments, it is treated as an array:
+```
+f:addandmult := { (a:0[0] + a:0[1]) * a:1 }
+// all of these return 30:
+f:addandmult((1,2), 10)
+v:arr := (1,2)
+f:addandmult(v:arr, 10)
+```
+
+To treat all of the arguments in a function as an array, use `a:all`:
+```
+import basic:array l:array
+f:addarray := {
+    v:len := l:array.f:length(a:all)
+    v:sum := 0
+    v:i := 0
+    while (v:i < v:len) {
+        v:sum += a:all[v:i]
+        v:i += 1
+    }
+    v:sum
+}
+
+f:addarray(1, 2, 3, 4)
+// returns 10
+```
+
 Arrays can contain other arrays:
 ```
 v:grid := ((0, 0, 1), (0, 0, 0), (0, 0, 0))
